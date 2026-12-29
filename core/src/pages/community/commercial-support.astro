@@ -1,0 +1,117 @@
+---
+import { getEntry } from 'astro:content';
+
+import Card from '@/components/layout/Card.astro';
+import Headline from '@/components/ui/typography/Headline.astro';
+import Paragraph from '@/components/ui/typography/Paragraph.astro';
+import Link from '@/components/util/Link.astro';
+import Container from '../../components/layout/Container.astro';
+import PageHeader from '../../components/layout/PageHeader.astro';
+import Layout from '../../layouts/Layout.astro';
+
+const companies = await getEntry('community', 'commercial-support');
+
+function shuffleArray(array) {
+  // source: https://stackoverflow.com/a/2450976
+
+  let currentIndex = array.length;
+  let randomIndex;
+
+  while (currentIndex > 0) {
+    randomIndex = Math.floor(Math.random() * currentIndex);
+    currentIndex--;
+    [array[currentIndex], array[randomIndex]] = [
+      array[randomIndex],
+      array[currentIndex],
+    ];
+  }
+
+  return array;
+}
+---
+
+<Layout title="Community">
+  <PageHeader text="Commercial support" />
+  <Container>
+    <Paragraph size="xl" class="leading-normal" center class="mt-4">
+      Consulting companies are available for professional support.
+    </Paragraph>
+    <Paragraph size="lg" class="leading-normal" center class="mb-8">
+      Please{' '}
+      <Link
+        variant="blue"
+        href="https://github.com/NixOS/nixos-homepage/edit/main/core/src/content/community/commercial-support.yaml"
+      >
+        submit a pull request
+      </Link>{' '}
+      to add your company. The list is randomized at each page load.
+    </Paragraph>
+    <ul id="company-list" class="invisible m-4 flex flex-row flex-wrap gap-4">
+      {shuffleArray(companies.data).map((company) => (
+        <Card tag="li" class="grow basis-72 xl:basis-80">
+          <a
+            href={company.href}
+            class="text-primary-black! space-y-4 no-underline!"
+          >
+            <img
+              src={company.logo}
+              alt={company.name + ' logo'}
+              class="bg-trans-white mx-auto h-80 rounded-2xl object-contain p-8"
+            />
+            <Headline
+              level={2}
+              variant="blue"
+              class="text-secondary-afghani-blue text-3xl leading-none font-bold"
+            >
+              {company.name}
+            </Headline>
+            <ul class="flex flex-wrap gap-2">
+              {company.locations.map((location) => (
+                <li class="bg-secondary-afghani-blue-45 text-trans-white rounded-2xl px-3 py-0.5 font-bold">
+                  {location}
+                </li>
+              ))}
+            </ul>
+            <Paragraph class="leading-normal">{company.description}</Paragraph>
+          </a>
+        </Card>
+      ))}
+    </ul>
+
+    <noscript>
+      <style>
+        #company-list.invisible {
+          visibility: visible;
+        }
+      </style>
+    </noscript>
+
+    <!-- Client-side JavaScript to shuffle the DOM elements -->
+    <script is:client>
+      document.addEventListener('DOMContentLoaded', () => {
+        function shuffleArray(array) {
+          // source: https://stackoverflow.com/a/2450976
+
+          let currentIndex = array.length;
+          let randomIndex;
+
+          while (currentIndex > 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [
+              array[randomIndex],
+              array[currentIndex],
+            ];
+          }
+
+          return array;
+        }
+
+        const ul = document.getElementById('company-list');
+        const items = Array.from(ul.children);
+        shuffleArray(items).forEach((item) => ul.appendChild(item));
+        ul.classList.remove('invisible');
+      });
+    </script>
+  </Container>
+</Layout>

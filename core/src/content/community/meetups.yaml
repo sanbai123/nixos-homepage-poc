@@ -1,0 +1,39 @@
+america:
+  - href: https://www.meetup.com/New-York-Nix-Users-Group/
+    location: New York (New York)
+  - href: https://dmvnix.org/
+    location: Herndon (Virginia)
+  - href: https://bayareanixos.com/
+    location: San Francisco (California)
+  - href: https://socal-nug.com/
+    location: Los Angeles & San Diego (California)
+europe:
+  - href: http://www.meetup.com/Berlin-NixOS-Meetup/
+    location: Berlin (Germany)
+  - href: https://habrawo.nix.ug
+    location: Braunschweig (Germany)
+  - href: https://www.meetup.com/Greater-Copenhagen-NixOS-User-Group
+    location: Copenhagen (Denmark)
+  - href: https://discourse.nixos.org/t/london-nix-user-group/27825
+    location: London (United Kingdom)
+  - href: https://mobilizon.fr/@nix-mtp
+    location: Montpellier (France)
+  - href: https://nl.meet.nix-community.org/
+    location: Netherlands
+  - href: https://matrix.to/#/#nixos-nuernberg:matrix.org
+    location: Nürnberg (Germany)
+  - href: https://wiki.muc.ccc.de/nixos
+    location: Munich (Germany)
+  - href: https://www.meetup.com/Oslo-NixOS-User-Group/
+    location: Oslo (Norway)
+  - href: https://blog.shackspace.de/?p=5829
+    location: Stuttgart (Germany)
+  - href: https://www.meetup.com/NixOS-User-Group-Zurich/
+    location: Zürich (Switzerland)
+  - href: https://matrix.to/#/#nixos-aalen:matrix.org
+    location: Aalen (Germany)
+asia:
+  - href: http://www.meetup.com/Tokyo-NixOS-Meetup/
+    location: Tokyo (Japan)
+  - href: https://meetup.nixos-cn.org/
+    location: China

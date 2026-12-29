@@ -1,0 +1,121 @@
+---
+import { SEO } from 'astro-seo';
+import { getImagePath } from 'astro-takumi';
+import { getEntry } from 'astro:content';
+
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+
+import '@/styles/base.css';
+import '@/styles/route159.css';
+
+const {
+  title = 'Nix & NixOS | Reproducible builds and deployments',
+  overlayHeader = false,
+  description = 'Nix is a tool that takes a unique approach to package management and system configuration. Learn how to make reproducible, declarative and reliable systems.',
+} = Astro.props;
+
+const blogMenu = await getEntry('menus', 'blog');
+
+const { url, site } = Astro;
+
+const headLinks = [
+  {
+    rel: 'sitemap',
+    href: '/sitemap-index.xml',
+  },
+  {
+    rel: 'alternate',
+    type: 'application/rss+xml',
+    title: 'Complete RSS Feed',
+    href: '/blog/feed.xml',
+  },
+];
+
+const headFeedLinks = blogMenu.data.map((e) => {
+  return {
+    rel: 'alternate',
+    type: 'application/rss+xml',
+    title: `${e.title} RSS Feed`,
+    href: `/blog/${e.id}-rss.xml`,
+  };
+});
+---
+
+<html lang="en" class="scroll-smooth">
+  <head>
+    <SEO
+      title={title}
+      titleTemplate={Astro.url.pathname === '/' ? title : '%s | Nix & NixOS'}
+      titleDefault={title}
+      description={description}
+      charset="utf-8"
+      openGraph={{
+        basic: {
+          title: title,
+          type: 'website',
+          image: getImagePath({ url, site, format: 'webp' }),
+        },
+        optional: {
+          description: description,
+          locale: 'en_US',
+          siteName: 'nixos.org',
+        },
+        image: {
+          width: 1200,
+          height: 630,
+        },
+      }}
+      twitter={{
+        card: 'summary_large_image',
+      }}
+      extend={{
+        link: headLinks.concat(headFeedLinks),
+        meta: [
+          {
+            name: 'viewport',
+            content: 'width=device-width',
+          },
+          {
+            name: 'generator',
+            content: Astro.generator,
+          },
+          {
+            name: 'google-site-verification',
+            content: 'ir-07nYvo3u3x_VmkTO1wCfYJ8uC-SrVBGR7hZgqPSE',
+          },
+          {
+            httpEquiv: 'Content-Type',
+            content: 'text/html; charset=utf-8',
+          },
+        ],
+      }}
+    />
+    <slot name="head" />
+  </head>
+  <body class="text-primary-black-15 bg-primary-white flex min-h-screen flex-col">
+    <Header overlay={overlayHeader} />
+
+    <main class:list={['flex-1', overlayHeader && '-mt-28 [--header-h:7rem]']}>
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      // Fonts
+      import '@fontsource-variable/overpass';
+      import '@fontsource-variable/fira-code';
+      import '@fontsource-variable/roboto-flex/wdth.css';
+
+      // Client-Side Scripts
+      import '@/lib/client/scrollToTopHandler.js';
+      import '@/lib/client/codeCopyButton.js';
+    </script>
+    <style>
+      @font-face {
+        font-family: 'Roboto Flex Variable';
+      }
+    </style>
+  </body>
+</html>

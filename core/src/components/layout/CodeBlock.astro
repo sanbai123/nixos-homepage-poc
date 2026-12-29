@@ -1,0 +1,25 @@
+---
+interface Props {
+  lines: Array<{ shellPrompt: string; code: string }>;
+  type?: 'code' | 'storepath';
+}
+
+const { lines, type = 'code' } = Astro.props;
+---
+
+<pre
+  class:list={[
+    'my-2 mb-4 overflow-x-auto rounded-3xl border-1 bg-[#3a3a3a] px-4 py-4',
+    { 'text-primary-white bg-[#3a3a3a]': type === 'code' },
+    {
+      'border-secondary-afghani-blue-95 bg-secondary-afghani-blue-95 text-primary-black font-mono font-[500] shadow-inner':
+        type === 'storepath',
+    },
+  ]}
+>
+{lines.map((line, idx, {length}) => {
+  if (length - 1 === idx) {
+    return <code class="font-bold bg-transparent border-none w-full p-0">{line.shellPrompt}</code><span>{line.code}</span>} else {
+    return <code class="font-bold bg-transparent border-none w-full p-0">{line.shellPrompt}</code><span>{line.code}</span><br />}
+})}
+</pre>

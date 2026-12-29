@@ -1,0 +1,44 @@
+{
+  "name": "nixos-homepage",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "[![CI](https://github.com/NixOS/nixos-homepage/actions/workflows/ci.yml/badge.svg)](https://github.com/NixOS/nixos-homepage/actions/workflows/ci.yml) [![Number of open GitHub issues](https://img.shields.io/github/issues/nixos/nixos-homepage?style=flat&color=red)](https://github.com/nixos/nixos-homepage/issues) [![Number of open GitHub pull requests](https://img.shields.io/github/issues-pr/nixos/nixos-homepage?style=flat&color=blue)](https://github.com/nixos/nixos-homepage/pulls) [![Month of last commit](https://img.shields.io/github/last-commit/NixOS/nixos-homepage?style=flat)](https://github.com/NixOS/nixos-homepage/commits/main) [![Number of all contributors](https://img.shields.io/badge/all_contributors-10-orange.svg?style=flat)](https://github.com/nixos/nixos-homepage#how-to-help)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NixOS/nixos-homepage.git"
+  },
+  "scripts": {
+    "dev": "npm run dev:full --workspace core",
+    "build": "npm run build --workspace core",
+    "format": "prettier --write ./core/src",
+    "format:check": "prettier --check ./core/src",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/NixOS/nixos-homepage/issues"
+  },
+  "homepage": "https://github.com/NixOS/nixos-homepage#readme",
+  "workspaces": [
+    "core"
+  ],
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@typescript-eslint/parser": "^8.77.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "express": "^5.3.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-astro-organize-imports": "^0.4.14",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript-eslint": "^8.77.0"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "chalk": "^6.0.1"
+  }
+}

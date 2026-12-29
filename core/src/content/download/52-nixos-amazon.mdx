@@ -1,0 +1,38 @@
+---
+title: Amazon
+family: nixos
+platform: amazon
+icon: mdi:aws
+---
+
+import { Code } from 'astro:components';
+import { aweTerraform, awsCommand } from '../../lib/downloadAwsCode';
+
+## NixOS AMIs
+
+NixOS can be deployed to Amazon EC2 using our official AMI. We publish
+AMIs to all AWS regions for both `x86_64` and `arm64` on a weekly basis.
+
+We will start deprecating and garbage collecting images older than 90 days
+in the future.
+This is why we suggest using a terraform data source or the AWS API to query
+for the latest AMI.
+
+### Via Terraform / OpenTofu
+
+You can easily query for the latest AMI using a data source:
+
+<Code code={aweTerraform} lang="terraform" />
+
+### Via Command Line / AWS API
+
+The [DescribeImages](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeImages.html) API
+can be used to query the latest AMI too:
+
+<Code code={awsCommand} lang="bash" />
+
+### Search for specific AMIs
+
+You can also use the [Image searcher](https://nixos.github.io/amis/) to find
+a specific AMI. Do note that we intend to deprecate images older than 90 days
+automatically and we do not recommend hardcoding AMI ids.

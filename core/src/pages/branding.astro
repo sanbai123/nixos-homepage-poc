@@ -1,0 +1,291 @@
+---
+import Card from '@/components/layout/Card.astro';
+import Segment from '@/components/layout/Segment.astro';
+import LogoContainer from '@/components/pages/branding/LogoContainer.astro';
+import Headline from '@/components/ui/typography/Headline.astro';
+import Paragraph from '@/components/ui/typography/Paragraph.astro';
+import Link from '@/components/util/Link.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import Layout from '../layouts/Layout.astro';
+
+import BrandingGuideTitlePage from '@/assets/image/branding_guide_title_page.png';
+import Button from '@/components/ui/Button.astro';
+import { Image } from 'astro:assets';
+---
+
+<Layout title="Branding">
+  <PageHeader text="Branding" />
+  <Segment variant="white" container>
+    <Card class="mt-16 flex flex-col gap-4 md:flex-row">
+      <Image
+        class="w-auto md:h-56"
+        src={BrandingGuideTitlePage}
+        alt="Branding Guide Title Page"
+      />
+      <div class="flex flex-2 flex-col items-start space-y-3 self-center leading-relaxed">
+        <Headline variant="blue" level={2}>
+          {' '}
+          NixOS Branding Guide{' '}
+        </Headline>
+        <Paragraph>
+          The{' '}
+          <Link
+            variant="blue"
+            href="https://brand.nixos.org/documents/nixos-branding-guide.pdf"
+            download
+          >
+            NixOS Branding Guide
+          </Link>{' '}
+          outlines the official visual identity of the NixOS project. It
+          provides clear guidance on how to use the NixOS logo, colors,
+          typography, and other brand elements across digital and print media.
+          Whether you're creating a blog post, a presentation, a sticker, or a
+          t-shirt, this guide helps ensure your materials reflect the NixOS
+          brand consistently and respectfully.
+        </Paragraph>
+        <Button
+          color="semidarkblue"
+          size="sm-mobfull"
+          href="https://brand.nixos.org/documents/nixos-branding-guide.pdf"
+          icon="mdi:download"
+          label="Download Branding Guide"
+        />
+      </div>
+    </Card>
+  </Segment>
+  <Segment variant="white" container innerClass="space-y-4 pt-8">
+    <Headline level={2} variant="blue">
+      {' '}
+      NixOS Logos{' '}
+    </Headline>
+    <Paragraph>
+      The official NixOS brand assets consist of three types: the
+      <em>logo</em> (snowflake combined with the wordmark), the
+      <em>logomark</em> (standalone snowflake), and the
+      <em>logotype</em> (standalone wordmark). These assets are available for
+      use in accordance with the guidelines set out in the Branding Guide. Each
+      version is designed for a specific use case—horizontal or vertical layout,
+      dark or light backgrounds.
+    </Paragraph>
+    <Paragraph>
+      Please refer to the Branding Guide for instructions on proper usage, clear
+      space, and background contrast requirements. Additional variants are
+      listed in the
+      <Link variant="blue" href="https://brand.nixos.org/logos/">
+        full asset index
+      </Link>{' '}
+      on brand.nixos.org.
+    </Paragraph>
+    <div class="grid grid-cols-1 gap-12 pb-12 md:grid-cols-2 md:gap-4">
+      <LogoContainer
+        type="logo"
+        fillStyle="gradient"
+        color="default"
+        fontColor="black"
+        orientation="horizontal"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logo"
+        fillStyle="gradient"
+        color="default"
+        fontColor="white"
+        orientation="horizontal"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logo"
+        fillStyle="gradient"
+        color="default"
+        fontColor="black"
+        orientation="vertical"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logo"
+        fillStyle="gradient"
+        color="default"
+        fontColor="white"
+        orientation="vertical"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logo"
+        fillStyle="flat"
+        color="black"
+        fontColor="black"
+        orientation="horizontal"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logo"
+        fillStyle="flat"
+        color="white"
+        fontColor="white"
+        orientation="horizontal"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logo"
+        fillStyle="flat"
+        color="black"
+        fontColor="black"
+        orientation="vertical"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logo"
+        fillStyle="flat"
+        color="white"
+        fontColor="white"
+        orientation="vertical"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logo"
+        fillStyle="gradient"
+        color="rainbow"
+        fontColor="black"
+        orientation="horizontal"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logo"
+        fillStyle="gradient"
+        color="rainbow"
+        fontColor="white"
+        orientation="horizontal"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logo"
+        fillStyle="gradient"
+        color="rainbow"
+        fontColor="black"
+        orientation="vertical"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logo"
+        fillStyle="gradient"
+        color="rainbow"
+        fontColor="white"
+        orientation="vertical"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logo"
+        fillStyle="gradient"
+        color="trans"
+        fontColor="white"
+        orientation="vertical"
+        style="regular"
+        variant="recommended"
+      />
+    </div>
+  </Segment>
+  <Segment variant="white" container innerClass="space-y-4 pt-8">
+    <Headline level={2} variant="blue">
+      {' '}
+      NixOS Logomarks{' '}
+    </Headline>
+    <Paragraph>
+      The logomark is the standalone NixOS snowflake, without the wordmark. Use
+      it where the project name is already present nearby or where space is
+      limited.
+    </Paragraph>
+    <div class="grid grid-cols-1 gap-12 pb-12 md:grid-cols-2 md:gap-4">
+      <LogoContainer
+        type="logomark"
+        fillStyle="gradient"
+        color="default"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logomark"
+        fillStyle="gradient"
+        color="rainbow"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logomark"
+        fillStyle="flat"
+        color="default"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logomark"
+        fillStyle="flat"
+        color="rainbow"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logomark"
+        fillStyle="flat"
+        color="black"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logomark"
+        fillStyle="flat"
+        color="white"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logomark"
+        fillStyle="flat"
+        color="trans"
+        variant="recommended"
+      />
+    </div>
+  </Segment>
+  <Segment variant="white" container innerClass="space-y-4 pt-8">
+    <Headline level={2} variant="blue">
+      {' '}
+      NixOS Logotypes{' '}
+    </Headline>
+    <Paragraph>
+      The logotype is the standalone NixOS wordmark, without the snowflake. It
+      is available in the regular and the lambda prime (<code>{'λ'}</code>)
+      typeface styles.
+    </Paragraph>
+    <div class="grid grid-cols-1 gap-12 pb-12 md:grid-cols-2 md:gap-4">
+      <LogoContainer
+        type="logotype"
+        fontColor="black"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logotype"
+        fontColor="white"
+        style="regular"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logotype"
+        fontColor="black"
+        style="lambdaprime"
+        variant="recommended"
+      />
+      <LogoContainer
+        type="logotype"
+        fontColor="white"
+        style="lambdaprime"
+        variant="recommended"
+      />
+    </div>
+  </Segment>
+</Layout>

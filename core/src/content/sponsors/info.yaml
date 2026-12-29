@@ -1,0 +1,21 @@
+items:
+  - href: https://www.tii.ae/
+    src: /images/sponsors/tii-logo.svg
+    alt: Technology Innovation Institute logo
+    size: small
+    class:
+  - href: https://flyingcircus.io/
+    src: /images/sponsors/flyingcircus.png
+    alt: Flying Circus logo
+    size: small
+    class: h-16
+  - href: https://github.com/
+    src: /images/sponsors/github.svg
+    alt: GitHub logo
+    size: medium
+    class:
+  - href: https://aws.amazon.com/
+    src: /images/sponsors/aws.png
+    alt: Amazon Web Services logo
+    size: large
+    class:

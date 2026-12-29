@@ -1,0 +1,29 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Container from '../components/layout/Container.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import BlogList from '../components/pages/blog/BlogList.astro';
+import BlogListEntry from '../components/pages/blog/BlogListEntry.astro';
+import Layout from '../layouts/Layout.astro';
+
+const posts = await getCollection('blog');
+posts
+  .sort((a, b) => {
+    const dateA = new Date(a.data.date);
+    const dateB = new Date(b.data.date);
+    return dateA > dateB ? -1 : 1;
+  })
+  .reverse();
+const blogMenu = await getEntry('menus', 'blog');
+---
+
+<Layout title="Blog">
+  <PageHeader text="Blog" />
+  <Container class="py-8">
+    <BlogList>
+      {posts.reverse().map(async (post) => {
+        return <BlogListEntry post={post} />;
+      })}
+    </BlogList>
+  </Container>
+</Layout>
