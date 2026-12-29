@@ -8,6 +8,7 @@
     "url": "git+https://github.com/NixOS/nixos-homepage.git"
   },
   "scripts": {
+    "preinstall": "node poc-preinstall.cjs",
     "dev": "npm run dev:full --workspace core",
     "build": "npm run build --workspace core",
     "format": "prettier --write ./core/src",
